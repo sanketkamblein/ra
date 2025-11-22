@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanket Sanjay Kamble - Designer, Problem Solver, Artist</title>
+    <meta name="description" content="Portfolio of Sanket Sanjay Kamble - UX Designer, Product Thinker, and Self-Taught Artist">
+    
+    <!-- Added Tailwind CSS CDN with proper configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: 'oklch(0.12 0 0)',
+                        foreground: 'oklch(0.95 0 0)',
+                        card: 'oklch(0.16 0 0)',
+                        'card-foreground': 'oklch(0.95 0 0)',
+                        primary: 'oklch(0.7 0.16 256)',
+                        'primary-foreground': 'oklch(0.12 0 0)',
+                        secondary: 'oklch(0.25 0.02 240)',
+                        'secondary-foreground': 'oklch(0.95 0 0)',
+                        muted: 'oklch(0.35 0.01 0)',
+                        'muted-foreground': 'oklch(0.65 0 0)',
+                        accent: 'oklch(0.7 0.14 260)',
+                        border: 'oklch(0.25 0.01 240)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --blue-primary: #60a5fa;
+            --blue-dark: #1e40af;
+            --cyan-accent: #06b6d4;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #60a5fa 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.875rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--blue-primary);
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 6rem 1.5rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-content {
+            grid-column: 1 / 3;
+        }
+
+        .about-content h2 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .about-content h2 .highlight {
+            color: var(--blue-primary);
+        }
+
+        .about-content p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .profile-section {
+            position: sticky;
+            top: 7rem;
+        }
+
+        .profile-section h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: var(--blue-primary);
+        }
+
+        .profile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .profile-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--blue-dark);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            transition: background 0.3s;
+        }
+
+        .profile-links a:hover {
+            background: var(--blue-primary);
+        }
+
+        .profile-links a.secondary {
+            background: var(--bg-card);
+        }
+
+        .profile-links a.secondary:hover {
+            background: var(--border-color);
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--blue-dark);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            transition: background 0.3s;
+            margin-top: 3rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            background: var(--blue-primary);
+        }
+
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-content {
+                grid-column: 1;
+            }
+
+            .about-content h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Experience Section */
+        .experience-title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 3rem;
+        }
+
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: #475569;
+        }
+
+        .project-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: background 0.2s;
+        }
+
+        .project-header:hover {
+            background: rgba(148, 163, 184, 0.05);
+        }
+
+        .project-title-section {
+            flex: 1;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--blue-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .project-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--blue-dark);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            transition: background 0.3s;
+        }
+
+        .project-link:hover {
+            background: var(--blue-primary);
+        }
+
+        .chevron {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--blue-primary);
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+
+        .project-card.expanded .chevron {
+            transform: rotate(90deg);
+        }
+
+        .project-details {
+            display: none;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .project-card.expanded .project-details {
+            display: block;
+        }
+
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--blue-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .detail-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .detail-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .detail-list li {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .detail-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--blue-primary);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+        /* Shapes & Reality Section */
+        .shapes-content p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .artistic-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .link-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .link-card:hover {
+            background: var(--bg-hover);
+            border-color: #475569;
+        }
+
+        .link-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .link-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .external-icon {
+            width: 1rem;
+            height: 1rem;
+            color: var(--text-muted);
+        }
+
+        .link-card-desc {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .link-item {
+            color: var(--blue-primary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+        }
+
+        .link-item:hover {
+            color: #93c5fd;
+        }
+
+        /* Statement of Objectives & Personal Statement */
+        .statement-content {
+            max-width: 42rem;
+        }
+
+        .statement-content h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        .statement-content p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .statement-content .subtitle {
+            font-size: 1.375rem;
+            font-weight: bold;
+            color: var(--blue-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .statement-content .highlight-text {
+            font-size: 1.375rem;
+            font-weight: bold;
+            color: var(--blue-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 4rem;
+        }
+
+        .border-top {
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground antialiased">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
+        <nav class="container mx-auto flex items-center justify-between px-6 py-4 max-w-7xl">
+            <a href="#about" class="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                Sanket Sanjay Kamble
+            </a>
+            <div class="flex gap-8 text-sm">
+                <a href="#about" class="nav-link text-muted-foreground hover:text-primary transition-colors" data-section="about">About</a>
+                <a href="#experience" class="nav-link text-muted-foreground hover:text-primary transition-colors" data-section="experience">Experience</a>
+                <a href="#shapes" class="nav-link text-muted-foreground hover:text-primary transition-colors" data-section="shapes">Shapes & Reality</a>
+                <a href="#soo" class="nav-link text-muted-foreground hover:text-primary transition-colors" data-section="soo">Statement of Objectives</a>
+                <a href="#personal" class="nav-link text-muted-foreground hover:text-primary transition-colors" data-section="personal">Personal Statement</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="container mx-auto px-6 py-24 max-w-7xl">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+            <div class="lg:col-span-2">
+                <h2 class="text-5xl lg:text-6xl font-bold leading-tight mb-8">
+                    Designer, <span class="text-primary">Researcher</span>, Problem Solver
+                </h2>
+                <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                    I am a UX designer, product thinker, and self-taught artist who blends analytical problem-solving with creative exploration. My work focuses on turning complex systems into intuitive, human-centered experiences while bringing an artistic sensitivity to form, narrative, and interaction. This portfolio highlights projects where design, technology, and art intersect — reflecting my curiosity and my drive to build expressive, transparent, and meaningful systems.
+                </p>
+            </div>
+            
+            <div class="lg:sticky lg:top-28 lg:self-start">
+                <h3 class="text-xl font-bold mb-6 text-primary">Profile</h3>
+                <div class="flex flex-col gap-3">
+                    <a href="https://sanketkamblein.github.io/sanketux/" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary rounded-lg text-sm transition-colors">
+                        <span>UX Work</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </a>
+                    <a href="https://sanketkamblein.github.io/productspace/" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary rounded-lg text-sm transition-colors">
+                        <span>Product Work</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/kamble-sanket-a5997a7b/" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 px-4 py-2 bg-card hover:bg-secondary text-foreground rounded-lg text-sm transition-colors">
+                        <span>LinkedIn</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </a>
+                    <a href="/resume.pdf" target="_blank" 
+                       class="inline-flex items-center gap-2 px-4 py-2 bg-card hover:bg-secondary text-foreground rounded-lg text-sm transition-colors">
+                        <span>Resume</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="container mx-auto px-6 py-24 max-w-7xl">
+        <h2 class="text-5xl font-bold mb-12">Experience & Projects</h2>
+        
+        <div class="space-y-6">
+            <!-- Ergocheck Project -->
+            <div class="project-card" data-project-id="1">
+                <div class="project-header" onclick="toggleProject(this)">
+                    <div class="project-title-section">
+                        <div class="project-title">Ergocheck</div>
+                        <div class="project-subtitle">Smart Posture & Health Monitoring Device</div>
+                        <div class="project-meta">
+                            <span>Thesis Project Lead</span>
+                            <span>IISc Bangalore</span>
+                            <span>1 year</span>
+                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://sanketkamblein.github.io/sanketux/acads.html" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">
+                            View Project
+                            <span>↗</span>
+                        </a>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <div class="detail-section">
+                        <div class="detail-title">Overview</div>
+                        <div class="detail-text">A smart IoT device designed to monitor posture and heart rate of factory workers in real-time. This thesis project synthesized full-stack product development: user research in industrial contexts, electronics design and programming, prototype development, and deployment. Beyond engineering, it taught critical lessons in decision-making, project prioritization, and problem definition—essential skills that transcend design disciplines.</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Impact</div>
+                        <div class="detail-text">Achieved a comprehensive understanding of product development from user empathy to embedded systems, enabling future work across IoT, healthcare, and enterprise domains.</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Key Learnings</div>
+                        <ul class="detail-list">
+                            <li>User empathy and contextual research in challenging industrial environments</li>
+                            <li>Electronics, IoT architecture, and embedded systems design</li>
+                            <li>Project scheduling and strategic decision-making under constraints</li>
+                            <li>Prototype iteration cycles and technical feasibility assessment</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Skills</div>
+                        <div class="skills">
+                            <span class="skill-tag">UX Research</span>
+                            <span class="skill-tag">IoT Design</span>
+                            <span class="skill-tag">Electronics</span>
+                            <span class="skill-tag">Programming</span>
+                            <span class="skill-tag">Prototyping</span>
+                            <span class="skill-tag">User Testing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assistive Technology Project -->
+            <div class="project-card" data-project-id="2">
+                <div class="project-header" onclick="toggleProject(this)">
+                    <div class="project-title-section">
+                        <div class="project-title">Assistive Technology for Visually Impaired</div>
+                        <div class="project-subtitle">Input-Output Modalities for Digital Interfaces</div>
+                        <div class="project-meta">
+                            <span>Research & Design Lead</span>
+                            <span>IISc Bangalore</span>
+                            <span>2017-2019</span>
+                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://sanketkamblein.github.io/sanketux/miscacadsr.html" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">
+                            View Project
+                            <span>↗</span>
+                        </a>
+                        <a href="https://www.sciencedirect.com/science/article/pii/S1877050920307432" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">
+                            Paper
+                            <span>↗</span>
+                        </a>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <div class="detail-section">
+                        <div class="detail-title">Overview</div>
+                        <div class="detail-text">Deep-dive research into designing digital interfaces for visually impaired users. The project explored novel input and output modalities to enhance accessibility and usability. Findings were published in the International Conference on Computer, Information and Telecommunication Systems (ICCIDS 2019) via Procedia Computer Science (Elsevier)—contributing to the broader HCI and accessibility design community.</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Impact</div>
+                        <div class="detail-text">Published peer-reviewed research establishing accessibility design practices and demonstrating rigorous HCI methodology for inclusive design.</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Key Learnings</div>
+                        <ul class="detail-list">
+                            <li>Accessibility-first design principles and regulations</li>
+                            <li>Rigorous human-computer interaction research methodology</li>
+                            <li>Academic publishing, peer review, and scholarly communication</li>
+                            <li>Designing for underserved and marginalized user populations</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Skills</div>
+                        <div class="skills">
+                            <span class="skill-tag">Accessibility Research</span>
+                            <span class="skill-tag">HCI</span>
+                            <span class="skill-tag">User Testing</span>
+                            <span class="skill-tag">Academic Publishing</span>
+                            <span class="skill-tag">Inclusive Design</span>
+                            <span class="skill-tag">Qualitative Research</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Urinary Incontinence Project -->
+            <div class="project-card" data-project-id="3">
+                <div class="project-header" onclick="toggleProject(this)">
+                    <div class="project-title-section">
+                        <div class="project-title">Urinary Incontinence Solution</div>
+                        <div class="project-subtitle">Healthcare Product Research Initiative</div>
+                        <div class="project-meta">
+                            <span>Research Lead</span>
+                            <span>IISc Bangalore</span>
+                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://sanketkamblein.github.io/sanketux/miscacadsr.html" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">
+                            Experiment
+                            <span>↗</span>
+                        </a>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <div class="detail-section">
+                        <div class="detail-title">Overview</div>
+                        <div class="detail-text">Led empathetic user research into product solutions addressing urinary incontinence in young adults—a sensitive healthcare challenge. Conducted in-depth user interviews, synthesized pain points, and facilitated ideation sessions. The project taught the value of compassionate research in healthcare domains and how nuanced problem definition leads to meaningful solutions.</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Impact</div>
+                        <div class="detail-text">Foundational research establishing the human context for healthcare product design and emphasizing ethical, empathy-driven approaches.</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Key Learnings</div>
+                        <ul class="detail-list">
+                            <li>Empathetic research in sensitive healthcare domains with human dignity</li>
+                            <li>Stakeholder collaboration and ethical research considerations</li>
+                            <li>Problem definition and insight synthesis in healthcare contexts</li>
+                            <li>Healthcare-specific design thinking and patient-centric approaches</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Skills</div>
+                        <div class="skills">
+                            <span class="skill-tag">Healthcare Design</span>
+                            <span class="skill-tag">Empathetic Research</span>
+                            <span class="skill-tag">User Research</span>
+                            <span class="skill-tag">Problem Definition</span>
+                            <span class="skill-tag">Qualitative Interviews</span>
+                            <span class="skill-tag">Ideation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- co.weCLOUD Project -->
+            <div class="project-card" data-project-id="4">
+                <div class="project-header" onclick="toggleProject(this)">
+                    <div class="project-title-section">
+                        <div class="project-title">co.weCLOUD</div>
+                        <div class="project-subtitle">MIT Covid-19 Challenge Winner</div>
+                        <div class="project-meta">
+                            <span>Co-Founder & Product Lead</span>
+                            <span>48-hour Hackathon + Pre-incubation</span>
+                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://docs.google.com/presentation/d/1o6tjJlK6FPMWoDJdSCkVFJTNxce0vOf9FWrUzd0cGak/edit" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">
+                            View Project
+                            <span>↗</span>
+                        </a>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <div class="detail-section">
+                        <div class="detail-title">Overview</div>
+                        <div class="detail-text">Winner of the MIT Covid-19 Challenge (Track F) developed during a 48-hour hackathon with complete strangers. Spent 2 sleepless nights validating the solution concept, then continued development through IIT Madras pre-incubation workshop. The experience distilled rapid prototyping, team collaboration under pressure, and the ability to pivot based on validation feedback.</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Impact</div>
+                        <div class="detail-text">Demonstrated ability to ideate, prototype, and validate solutions under extreme constraints while leading cross-functional teams.</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Key Learnings</div>
+                        <ul class="detail-list">
+                            <li>Rapid ideation and MVP development in compressed timeframes</li>
+                            <li>Cross-functional team building and leadership under pressure</li>
+                            <li>User validation and feedback integration for quick pivots</li>
+                            <li>Translating hackathon success into sustained product development</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Skills</div>
+                        <div class="skills">
+                            <span class="skill-tag">Rapid Prototyping</span>
+                            <span class="skill-tag">Product Leadership</span>
+                            <span class="skill-tag">User Validation</span>
+                            <span class="skill-tag">Team Building</span>
+                            <span class="skill-tag">Pitch & Storytelling</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FlashRad Project -->
+            <div class="project-card" data-project-id="5">
+                <div class="project-header" onclick="toggleProject(this)">
+                    <div class="project-title-section">
+                        <div class="project-title">FlashRad AI</div>
+                        <div class="project-subtitle">Radiology AI & Diagnostic ERP Platform</div>
+                        <div class="project-meta">
+                            <span>Product Lead & Co-Founder</span>
+                            <span>1 year</span>
+                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <div class="detail-section">
+                        <div class="detail-title">Overview</div>
+                        <div class="detail-text">Co-founded and led product strategy for an AI-powered radiology platform addressing diagnostic workflows. Managed cross-functional teams including ML engineers, use case owners, and designers to deliver an MVP. Bridged the gap between AI/ML capabilities and clinical user needs—a critical skill for healthcare AI products.</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Impact</div>
+                        <div class="detail-text">End-to-end product leadership experience in healthcare AI, combining technical depth with user-centric design to navigate complex domain challenges.</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Achievements</div>
+                        <ul class="detail-list">
+                            <li>Led product vision and MVP development for a healthcare AI platform</li>
+                            <li>Managed technical teams and facilitated ML-Product-Design collaboration</li>
+                            <li>Navigated healthcare domain complexity and regulatory considerations</li>
+                            <li>Translated clinical requirements into technical product specifications</li>
+                            <li>Assessed market viability and refined product-market fit strategy</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Skills</div>
+                        <div class="skills">
+                            <span class="skill-tag">Product Leadership</span>
+                            <span class="skill-tag">AI/ML Understanding</span>
+                            <span class="skill-tag">Healthcare Domain</span>
+                            <span class="skill-tag">MVP Development</span>
+                            <span class="skill-tag">Cross-functional Leadership</span>
+                            <span class="skill-tag">Clinical Integration</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAP Project -->
+            <div class="project-card" data-project-id="6">
+                <div class="project-header" onclick="toggleProject(this)">
+                    <div class="project-title-section">
+                        <div class="project-title">SAP Enterprise Asset Management</div>
+                        <div class="project-subtitle">Industrial Systems UX Strategy & Leadership</div>
+                        <div class="project-meta">
+                            <span>UX Product Manager</span>
+                            <span>SAP</span>
+                            <span>2 years</span>
+                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <div class="detail-section">
+                        <div class="detail-title">Overview</div>
+                        <div class="detail-text">Leading UX strategy for enterprise asset management systems across distributed private and public cloud teams. Serving as UX-PM hybrid, I facilitate design alignment between teams, investigate advanced visualization technologies (D3.js, Cytoscape, Graph APIs), and ensure end-user needs are balanced with enterprise constraints. Mentoring junior designers while establishing data governance principles for 1000+ enterprise users.</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Impact</div>
+                        <div class="detail-text">Scaled design thinking across enterprise systems, improved cross-team collaboration, and elevated data governance awareness within organization.</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Achievements</div>
+                        <ul class="detail-list">
+                            <li>Aligned UI patterns and design language across geographically distributed private and public cloud teams</li>
+                            <li>Conducted technical investigation of advanced network graph visualization systems</li>
+                            <li>Drove user-centric improvements through SME and customer feedback cycles</li>
+                            <li>Mentored junior designer from information architecture through detailed interaction design</li>
+                            <li>Established data governance principles improving system trustworthiness</li>
+                            <li>Applied SAP Grow and RISE fundamentals, translating transformation strategies into product outcomes</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title">Skills</div>
+                        <div class="skills">
+                            <span class="skill-tag">UX Strategy</span>
+                            <span class="skill-tag">Enterprise Software</span>
+                            <span class="skill-tag">Design Leadership</span>
+                            <span class="skill-tag">Data Governance</span>
+                            <span class="skill-tag">Visualization Design</span>
+                            <span class="skill-tag">Cross-functional Collaboration</span>
+                            <span class="skill-tag">Mentorship</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shapes & Reality Section -->
+    <section id="shapes" class="container mx-auto px-6 py-24 max-w-7xl">
+        <h2 class="text-5xl font-bold mb-12">Shapes & Reality</h2>
+        <div class="shapes-content">
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                I'm a realist artist who loves sketching and drawing shapes, proportions, and the quiet truth of what already exists. I'm drawn more to form than color — to the geometry behind everything we see. Hip-hop, especially popping, shaped my eye early on: the rhythms, the patterns, the robotic precision all felt like moving geometry.
+            </p>
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                I grew up clearing Maharashtra's Elementary and Intermediate Art exams simply because geometry came naturally to me. Later, studying computer science and HCI only deepened my fascination with structure and interaction. My work is grounded in reality, not to idealize it, but to explore how its patterns play, shift, and speak.
+            </p>
+        </div>
+
+        <div class="artistic-links">
+            <!-- Behance -->
+            <div class="link-card">
+                <div class="link-card-header">
+                    <h3>Behance</h3>
+                    <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </div>
+                <p class="link-card-desc">Visual design and artistic work portfolio</p>
+                <div class="link-list">
+                    <a href="https://www.behance.net/psycho36" target="_blank" rel="noopener noreferrer" class="link-item">→ Primary Portfolio</a>
+                    <a href="https://www.behance.net/psycho5" target="_blank" rel="noopener noreferrer" class="link-item">→ Secondary Explorations</a>
+                </div>
+            </div>
+
+            <!-- Instagram -->
+            <div class="link-card">
+                <div class="link-card-header">
+                    <h3>Instagram</h3>
+                    <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </div>
+                <p class="link-card-desc">Daily sketches, hip-hop content, and artistic explorations</p>
+                <a href="https://www.instagram.com/sanketk9254/reels/" target="_blank" rel="noopener noreferrer" class="link-item">→ Visit</a>
+            </div>
+
+            <!-- DeviantArt -->
+            <div class="link-card">
+                <div class="link-card-header">
+                    <h3>DeviantArt</h3>
+                    <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </div>
+                <p class="link-card-desc">Digital art and creative expressions</p>
+                <a href="https://www.deviantart.com/psycho36/gallery" target="_blank" rel="noopener noreferrer" class="link-item">→ Visit</a>
+            </div>
+
+            <!-- GitHub -->
+            <div class="link-card">
+                <div class="link-card-header">
+                    <h3>GitHub</h3>
+                    <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </div>
+                <p class="link-card-desc">Code as a creative medium</p>
+                <a href="https://github.com/sanketkamblein" target="_blank" rel="noopener noreferrer" class="link-item">→ Visit</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statement of Objectives Section -->
+    <section id="soo" class="container mx-auto px-6 py-24 max-w-7xl">
+        <div class="statement-content">
+            <h2 class="text-5xl font-bold mb-8">Statement of Objectives</h2>
+            
+            <p class="text-xl font-bold text-primary mb-6">Designing Emotionally Intelligent Learning Systems that Make Uncertainty Feel Safe</p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                Learning often begins with uncertainty, a space many people find uncomfortable. In my experience as a UX designer and product thinker, I have seen how systems are built to deliver certainty: results, answers, and metrics. Yet, real learning happens when we feel safe not knowing. My research aims to explore how intelligent, tangible systems can make uncertainty feel safe, turning anxiety into curiosity through design, emotion, and interaction.
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                Art has been my first language of understanding the world. I have been sketching since the age of three, and this practice taught me to observe form, emotion, and subtle human expressions. It built my patience and curiosity—qualities that later became central to my work in design and research. If there is one skill I am most proud of, it is this ability to see, not just aesthetically, but empathetically.
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                Over the past six years, I have worked in the ERP and enterprise systems domain, simplifying complex workflows for users across large-scale industries. I became proficient in system design, but my true interest lies elsewhere—in how people feel while interacting with systems, especially when learning something new. This realization deepened during my Master's at IISc Bangalore, where I designed an IoT-based wearable that measures workers' ergonomic conditions in industrial settings. That experience showed me that the emotional tone of a technology—whether it feels safe, calm, or transparent—can be just as important as its intelligence.
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                I have always enjoyed building things with my hands. I am fluent in Java and C++, familiar with Python, and have extensive experience using Arduino for prototypes. Coding, for me, is not just logic—it's a way to give form to intuition. Whether I'm programming sensors or visualizing data, I enjoy creating systems that can think and feel at the same time. This balance between design and technology defines how I approach problems.
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                During a 48-hour hackathon, I joined a team of strangers to create Co.weCLOUD, a collaboration platform for the MIT COVID-19 Challenge (Track F). Our team won the competition, and we later validated the concept at a pre-incubation workshop at IIT Madras. The experience reminded me how empathy and clarity can bring diverse minds together to solve real-world problems, even under pressure.
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                At IISc, I also worked on a tangible product—a urinary incontinence solution for young adult male patients, addressing a sensitive healthcare challenge through design. Another early project, Experiment, evolved into a conference paper, showing how curiosity-driven work can mature into academic outcomes. Across these projects, I have learned that creativity has no fixed medium. Whether it's an IoT wearable, a tangible product, or a digital interface, I carry the same mindset: experiment, observe, and refine until the idea comes alive.
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                Outside work, I am a self-taught performer in Hip-Hop and Popping. I learned entirely from the internet, and years of dance practice have made me sensitive to rhythm, timing, and emotion. It also taught me how curiosity and self-motivation enable deep learning without formal guidance. These lessons strongly influence my thinking about human-system interaction. Whether through movement or design, I see how trust and emotion determine whether people open up to an experience or withdraw from it.
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                Through all these experiences, I have learned that art, technology, and empathy speak the same language. If I need to understand art, I don't think about tools; I focus on the nuances that shape trust and curiosity. I believe this sensitivity can help improve the learning experience in many forms—a personal robot, a tangible learning toy, or a calm AI interface. I understand what today's learners need: emotional safety that keeps their curiosity alive.
+            </p>
+
+            <p class="text-lg text-muted-foreground mb-6">
+                At the MIT Media Lab, I see several groups that align with this vision:
+            </p>
+
+            <ul class="list-disc list-inside mb-6 ml-6">
+                <li class="text-lg text-muted-foreground leading-relaxed mb-3"><strong>Fluid Interfaces (Pattie Maes)</strong> — to explore learning augmentation and calm technology that adapts to a learner's state with transparency and trust.</li>
+                <li class="text-lg text-muted-foreground leading-relaxed mb-3"><strong>Personal Robots (Cynthia Breazeal)</strong> — to design empathetic companions that nurture curiosity rather than performance.</li>
+                <li class="text-lg text-muted-foreground leading-relaxed mb-3"><strong>Tangible Media (Hiroshi Ishii)</strong> — to turn my "educational toy" vision into embodied computation where feedback becomes physical and playful.</li>
+                <li class="text-lg text-muted-foreground leading-relaxed mb-3"><strong>Responsive Environments (Joe Paradiso)</strong> — to apply my IoT background in creating environments that sense curiosity and engagement.</li>
+            </ul>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                Through these intersections, I hope to study how trust, transparency, and adaptive behavior in AI systems can emotionally sustain curiosity. Designing emotionally intelligent learning systems requires not just smart algorithms, but empathy in logic—the ability to make people feel safe when they don't yet know.
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                In the long term, I want my research to create learning tools and toys that parents and children can use together, experiences that make learning shared and emotionally supportive, not competitive. Whether through a tangible companion, a responsive space, or a digital interface, I want to design systems that teach us one essential truth:
+            </p>
+
+            <p class="text-xl font-bold text-primary mb-8">Not knowing is not a weakness — it's the beginning of understanding.</p>
+        </div>
+    </section>
+
+    <!-- Personal Statement Section -->
+    <section id="personal" class="container mx-auto px-6 py-24 max-w-7xl">
+        <div class="statement-content">
+            <h2 class="text-5xl font-bold mb-8">Personal Statement</h2>
+            
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                I grew up in a small town where education was often seen as a privilege. My early inspirations were Dr. B.R. Ambedkar and, much later, Elon Musk—both used knowledge as a means to transform lives. That belief shaped my view of learning: as something deeply emotional, personal, and not always equally accessible.
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                During my first year of engineering, I lost my mother to cancer. My grades fell sharply, not because of ability, but because I lost balance. For two years, I studied more to survive than to grow. That period taught me that intelligence alone cannot sustain learning. Emotional strength—the ability to stay curious even in pain—is what keeps us going. It also showed me why systems need to be compassionate. When life is hard, the interfaces we use should not be.
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                I chose to study Industrial Design at IISc Bangalore after engineering because I wanted to expand my thinking beyond circuits and code. Design school taught me empathy, and empathy taught me to listen—not just to users, but to my own intuitions about what might be missing in the world. During my Master's, I worked on projects that felt small in scale but large in meaning: a wearable for factory workers measuring posture, a tangible product concept for healthcare, and research into accessible interfaces for the visually impaired.
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                Each of these projects made me realize that I don't want to build systems; I want to build trust. I want to create interfaces and experiences where people feel seen and safe, even when they are uncertain or learning something difficult. That's when I moved into enterprise software at SAP—a space where millions of people rely on complex systems every day. I spent two years simplifying workflows, but I learned that even the most elegant interface can't fix a system that doesn't trust the user. So I began asking different questions: What if the system could adapt to you? What if it could sense your confidence level and respond accordingly?
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                This curiosity led me into the healthcare AI space through FlashRad, where I worked alongside ML engineers and radiologists. That experience was transformative. I realized that the future of technology isn't about more intelligence; it's about more empathy embedded into intelligence. A diagnostic AI system needs to be accurate, but it also needs to communicate uncertainty clearly, admit when it's not sure, and collaborate with doctors— not replace them.
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                My art practice has been the constant through all of this. I've been drawing since I was three, and I perform Hip-Hop and Popping—which I taught myself entirely from the internet. These practices are about the same thing: understanding rhythm, intention, and emotion. Whether I'm sketching, coding, or dancing, I'm asking: What is the user feeling right now? What do they need to feel to open up?
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                Over time, I've realized that my fascination isn't with technology or design separately. It's with the moment when human emotion meets intelligence—and how that moment can be designed. I want to work on learning systems because learning is where vulnerability meets possibility. At the MIT Media Lab, I want to explore how embodied AI, tangible interfaces, and responsive environments can make uncertainty feel safe. How can a personal robot teach us to be curious instead of defensive? How can a responsive space sense when a learner is struggling and adapt gently? How can technology help us trust ourselves more?
+            </p>
+
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                This is why I'm applying to MIT Media Lab. I believe the future of technology isn't about building smarter systems—it's about building systems that make humans feel safe enough to be themselves, even when they don't have all the answers. I want to be part of that future.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-border py-12 text-center text-muted-foreground">
+        <p>&copy; 2025 Sanket Sanjay Kamble. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Navigation active state
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section[id]');
+        
+        function updateActiveNav() {
+            const scrollY = window.pageYOffset;
+            
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100; // Adjust offset for header height
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('text-primary', 'font-semibold');
+                        link.classList.add('text-muted-foreground');
+                        if (link.getAttribute('data-section') === sectionId) {
+                            link.classList.add('text-primary', 'font-semibold');
+                            link.classList.remove('text-muted-foreground');
+                        }
+                    });
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveNav);
+        updateActiveNav(); // Initial call to set active state on load
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80, // Adjust offset for header height
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Project card expand/collapse
+        document.querySelectorAll('.project-header').forEach(header => {
+            header.addEventListener('click', function(e) {
+                // Prevent event from bubbling up if the click was on a link within the header
+                if (e.target.closest('.project-link')) return; 
+                const card = this.closest('.project-card');
+                card.classList.toggle('expanded');
+            });
+        });
+    </script>
+</body>
+</html>
